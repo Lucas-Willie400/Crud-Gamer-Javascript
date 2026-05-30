@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="login.css">
+    <title>Gamer Lobby - Login</title>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <h1>LOGIN</h1>
+        <p class="subtitle">Insira suas credenciais de Player</p>
+
+        <div class="error-message" id="error-box"></div>
+
+        <div class="input-group">
+            <label for="username">Usuário / Nick</label>
+            <input type="text" id="username" placeholder="admin">
+        </div>
+
+        <div class="input-group">
+            <label for="password">Senha de Acesso</label>
+            <input type="password" id="password" placeholder="••••••••">
+        </div>
+
+        <button class="btn-login" onclick="handleLogin()">Iniciar Sessão</button>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

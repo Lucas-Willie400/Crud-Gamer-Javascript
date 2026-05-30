@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Gamer Lobby - CRUD</title>
+</head>
+
+<body>
+
+    <script>
+        if (localStorage.getItem('gamer_logged_in') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <div class="header-container">
+        <h1>🎮 Gamer Lobby</h1>
+        <button class="btn btn-danger" onclick="logout()">Sair</button>
+    </div>
+
+    <div class="form-container">
+        <input type="hidden" id="player-id">
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="player-name">Nickname / Nome</label>
+                <input type="text" id="player-name" placeholder="Ex: ProGamer99">
+            </div>
+            <div class="input-group">
+                <label for="fav-game">Jogo Favorito</label>
+                <input type="text" id="fav-game" placeholder="Ex: League of Legends">
+            </div>
+            <div class="input-group">
+                <label for="player-role">Função / Role</label>
+                <select id="player-role">
+                    <option value="Suporte">Suporte</option>
+                    <option value="Dano (DPS)">Dano (DPS)</option>
+                    <option value="Tanque">Tanque</option>
+                    <option value="Sniper">Sniper</option>
+                    <option value="Casual">Casual</option>
+                </select>
+            </div>
+        </div>
+        <button type="button" class="btn" id="btn-save" onclick="savePlayer()">Adicionar Player</button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Jogo Favorito</th>
+                    <th>Função</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="player-table-body">
+            </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
